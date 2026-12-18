@@ -402,16 +402,16 @@ function AdminPrfoile() {
           isValid = false;
         }
 
-        if (!searchFilters.adminPassword) {
-            errors.adminPassword = 'Password is required';
-            isValid = false;
-          }else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(searchFilters.adminPassword)){
-            errors.adminContact = 'Password must be 10 latters';
-            isValid = false;
-          }else if (searchFilters.adminPassword.length > 10) {
-            errors.adminPassword = 'Password must be at most 10 characters';
-            isValid = false;
-          }
+        // if (!searchFilters.adminPassword) {
+        //     errors.adminPassword = 'Password is required';
+        //     isValid = false;
+        //   }else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(searchFilters.adminPassword)){
+        //     errors.adminContact = 'Password must be 10 latters';
+        //     isValid = false;
+        //   }else if (searchFilters.adminPassword.length > 10) {
+        //     errors.adminPassword = 'Password must be at most 10 characters';
+        //     isValid = false;
+        //   }
         
       
         setValidationErrors(errors);

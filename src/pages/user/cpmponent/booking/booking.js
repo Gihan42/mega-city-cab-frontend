@@ -57,7 +57,7 @@ function Booking() {
         try {
             const response = await axios.get('https://api.opencagedata.com/geocode/v1/json', {
                 params: {
-                    key: '93beb5a1898643dc93c44f5a067910c3',
+                    key: process.env.REACT_APP_OPENCAGE_API_KEY,
                     q: city,
                 },
             });
@@ -74,47 +74,115 @@ function Booking() {
         }
     };
 
+    // const getDistance = async () => {
+    //     setError(null);
+    //     setDistance(null);
+    //     setRouteCoords([]);
+
+    //     try {
+    //         const start = await fetchCoordinates(startCity);
+    //         const end = await fetchCoordinates(endCity);
+
+    //         setStartCoords(start);
+    //         setEndCoords(end);
+
+    //         const response = await axios.get(`https://api.openrouteservice.org/v2/directions/driving-car`, {
+    //             params: {
+    //                 api_key: 'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImQ3ZTAxMzcyZGJmNTQ0YzliYzU5MjdiZTZjZjc5Zjc2IiwiaCI6Im11cm11cjY0In0=',
+    //                 start: `${start.lng},${start.lat}`,
+    //                 end: `${end.lng},${end.lat}`,
+    //             },
+    //         });
+
+    //         const distanceInKm = response.data.features[0].properties.segments[0].distance / 1000;
+    //         setDistance(distanceInKm);
+    //         setTotal(distanceInKm * 100);
+
+    //         const durationInSec = response.data.features[0].properties.segments[0].duration;
+    //         const durationInHours = (durationInSec / 3600).toFixed(2); // Convert seconds to hours
+
+    //         // Set the calculated hours
+    //         setHours(durationInHours);
+
+    //         const route = response.data.features[0].geometry.coordinates.map(([lng, lat]) => ({
+    //             lat,
+    //             lng,
+    //         }));
+    //         setRouteCoords(route);
+    //     } catch (error) {
+    //         console.error('Error calculating distance:', error.message);
+    //         setError(error.message || 'Error calculating distance. Please try again.');
+    //     }
+    // };
+
     const getDistance = async () => {
-        setError(null);
-        setDistance(null);
-        setRouteCoords([]);
+    setError(null);
+    setDistance(null);
+    setRouteCoords([]);
 
-        try {
-            const start = await fetchCoordinates(startCity);
-            const end = await fetchCoordinates(endCity);
+    try {
+        // Fetch start and end coordinates
+        const start = await fetchCoordinates(startCity);
+        const end = await fetchCoordinates(endCity);
 
-            setStartCoords(start);
-            setEndCoords(end);
+        setStartCoords(start);
+        setEndCoords(end);
 
-            const response = await axios.get(`https://api.openrouteservice.org/v2/directions/driving-car`, {
+        // Get driving route from OpenRouteService
+        const response = await axios.get(
+            'https://api.heigit.org/openrouteservice/v2/directions/driving-car',
+            {
                 params: {
-                    api_key: '5b3ce3597851110001cf6248689430d1c5f14947bf211dce0d76348d',
                     start: `${start.lng},${start.lat}`,
                     end: `${end.lng},${end.lat}`,
                 },
-            });
+                headers: {
+                    Authorization:'eyJvcmciOiI1YjNjZTM1OTc4NTExMTAwMDFjZjYyNDgiLCJpZCI6ImQ3ZTAxMzcyZGJmNTQ0YzliYzU5MjdiZTZjZjc5Zjc2IiwiaCI6Im11cm11cjY0In0=',
+                    Accept: 'application/geo+json;charset=UTF-8',
+                },
+            }
+        );
 
-            const distanceInKm = response.data.features[0].properties.segments[0].distance / 1000;
-            setDistance(distanceInKm);
-            setTotal(distanceInKm * 100);
+        // Extract route information
+        const segment = response.data.features[0].properties.segments[0];
 
-            const durationInSec = response.data.features[0].properties.segments[0].duration;
-            const durationInHours = (durationInSec / 3600).toFixed(2); // Convert seconds to hours
+        // Calculate distance in kilometers
+        const distanceInKm = segment.distance / 1000;
 
-            // Set the calculated hours
-            setHours(durationInHours);
+        setDistance(distanceInKm);
 
-            const route = response.data.features[0].geometry.coordinates.map(([lng, lat]) => ({
+        // Calculate total cost (Rs. 100 per km)
+        setTotal(distanceInKm * 100);
+
+        // Calculate duration in hours
+        const durationInSec = segment.duration;
+        const durationInHours = (durationInSec / 3600).toFixed(2);
+
+        setHours(durationInHours);
+
+        // Extract route coordinates
+        const route = response.data.features[0].geometry.coordinates.map(
+            ([lng, lat]) => ({
                 lat,
                 lng,
-            }));
-            setRouteCoords(route);
-        } catch (error) {
-            console.error('Error calculating distance:', error.message);
-            setError(error.message || 'Error calculating distance. Please try again.');
-        }
-    };
+            })
+        );
 
+        setRouteCoords(route);
+
+    } catch (error) {
+        console.error('Error calculating distance:', error);
+        console.error('API response:', error.response?.data);
+
+        setError(
+            error.response?.data?.error?.message ||
+            error.response?.data?.message ||
+            error.message ||
+            'Error calculating distance. Please try again.'
+        );
+    }
+};
+    
     useEffect(() => {
         const now = new Date();
         now.setMinutes(now.getMinutes() - now.getTimezoneOffset()); // Adjust for local timezone

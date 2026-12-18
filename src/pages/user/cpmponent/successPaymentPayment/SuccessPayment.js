@@ -10,7 +10,7 @@ function SuccessPayment() {
     updateStatusNotConfirmBookingWherePaymentId(paymentId);
     // exportBill(paymentId)
     
-    }, [])
+  }, []);
 
 const  updateStatusNotConfirmBookingWherePaymentId =async (paymentId) => {
   try {
