@@ -136,7 +136,7 @@ function Customer() {
   //get all customer 
   const getAllCustomer = async () => {
     try{
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user/allUsers`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user/allUsers`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -170,7 +170,7 @@ function Customer() {
 const deleteUser = async () => {
   const customerId = searchFilters.customerId.split('CUS-')[1];
   try{
-    const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user?userId=${customerId}`, {
+    const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user?userId=${customerId}`, {
       method: 'DELETE',
       headers: {
         'Content-Type': 'application/json',

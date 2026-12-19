@@ -169,7 +169,7 @@ function Drivers() {
   const getAllDrivers = async () => {
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/driver/allDrivers`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/driver/allDrivers`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -213,7 +213,7 @@ function Drivers() {
       status: "Available",
     }
     try{
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/driver/save`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/driver/save`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -257,7 +257,7 @@ function Drivers() {
       status: "Available",
     }
     try{
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/driver/update`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/driver/update`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -287,7 +287,7 @@ function Drivers() {
   const deleteDriver = async () => {
     const dId=searchFilters.driverId.split('D-')[1];
     try{
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/driver?driverId=${dId}`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/driver?driverId=${dId}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',

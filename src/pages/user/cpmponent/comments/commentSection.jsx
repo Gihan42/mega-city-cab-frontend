@@ -14,7 +14,7 @@ function CommentSection() {
     // Fetch random comments from the API
     const getRandomComments = async () => {
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/comment/randomComment`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/comment/randomComment`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',

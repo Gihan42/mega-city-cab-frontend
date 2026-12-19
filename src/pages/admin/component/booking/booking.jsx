@@ -157,7 +157,7 @@ function Booking() {
   //get all booking details
   const getBookingDetails = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/booking/bookingDetails`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/booking/bookingDetails`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -196,7 +196,7 @@ function Booking() {
     // Update the booking status by sending the bookingNumber as a query parameter
     const updateBookingStatus = async () => {
       try {
-        const response = await fetch(`${process.env.REACT_APP_BACS_URL}/booking?bookingId=${bookingNumber}`, {
+        const response = await fetch(`${import.meta.env.VITE_BACS_URL}/booking?bookingId=${bookingNumber}`, {
           method: 'PUT',
           headers: {
             'Content-Type': 'application/json',

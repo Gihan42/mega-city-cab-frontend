@@ -80,7 +80,7 @@ function AboutUs() {
         }
         console.log(commentRequest)
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/comment/save`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/comment/save`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -14,7 +14,7 @@ function SuccessPayment() {
 
 const  updateStatusNotConfirmBookingWherePaymentId =async (paymentId) => {
   try {
-    const response = await fetch(`${process.env.REACT_APP_BACS_URL}/booking?pId=${paymentId}`, {
+    const response = await fetch(`${import.meta.env.VITE_BACS_URL}/booking?pId=${paymentId}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -36,7 +36,7 @@ const  updateStatusNotConfirmBookingWherePaymentId =async (paymentId) => {
 
 const exportBill = async (paymentId) => {
   try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/payment?paymentId=${paymentId}&format=pdf`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/payment?paymentId=${paymentId}&format=pdf`, {
           method: 'GET',
           headers: {
               'Authorization': `Bearer ${localStorage.getItem('token')}`,

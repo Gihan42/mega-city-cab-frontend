@@ -138,7 +138,7 @@ function Comments() {
     // get all comments
     const getComments = async () => {
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/comment/allComments`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/comment/allComments`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -178,7 +178,7 @@ function Comments() {
     const deleteComment = async () => {
         const id = searchFilters.commentId
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/comment?commentId=${id}`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/comment?commentId=${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',

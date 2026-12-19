@@ -57,7 +57,7 @@ function Booking() {
         try {
             const response = await axios.get('https://api.opencagedata.com/geocode/v1/json', {
                 params: {
-                    key: process.env.REACT_APP_OPENCAGE_API_KEY,
+                    key: import.meta.env.VITE_OPENCAGE_API_KEY,
                     q: city,
                 },
             });
@@ -220,7 +220,7 @@ function Booking() {
     // Fetch all car categories
     const getAllVehicleCategories = async () => {
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/category/allCategories`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/category/allCategories`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -251,7 +251,7 @@ function Booking() {
         console.log('Fetching models for category:', category);
 
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/vehicle?categoryName=${category}`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/vehicle?categoryName=${category}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -280,7 +280,7 @@ function Booking() {
     // Get randomly vehicle
     const getRandomlyVehicle = async (model) => {
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/vehicle?model=${model}`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/vehicle?model=${model}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -306,7 +306,7 @@ function Booking() {
 
     const getBookingDateTimeByVehicleId = async (vehicleId) => {
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/booking?vehicleId=${vehicleId}`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/booking?vehicleId=${vehicleId}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -330,7 +330,7 @@ function Booking() {
     // Get randomly driver
     const getRandomlyDriver = async () => {
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/driver/getDriver`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/driver/getDriver`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -428,7 +428,7 @@ function Booking() {
         if (!isValid) return;
         const userId = localStorage.getItem('id');
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user?userId=${userId}`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user?userId=${userId}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -489,7 +489,7 @@ function Booking() {
         };
         console.log(bookingRequest);
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/booking/save`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/booking/save`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -565,7 +565,7 @@ function Booking() {
         console.log(paymentRequest)
 
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/payment/save`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/payment/save`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

@@ -9,12 +9,14 @@ import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import Visibility from '@mui/icons-material/Visibility';
 import { useNavigate } from 'react-router-dom';
 
-function LogingComponent() {
-  const [showPassword, setShowPassword] = useState(false);
+function SignUpComponent() {
   const navigate = useNavigate();
+  const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [name, setName] = useState('');
   const [emailError, setEmailError] = useState(false);
+  const [nameError, setNameError] = useState(false);
   const [passwordError, setPasswordError] = useState(''); // State for password validation error
 
   const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -46,14 +48,21 @@ function LogingComponent() {
     return '';
   };
 
-  // Login function
-  const loging = async (event) => {
+  // Register user
+  const register = async (event) => {
     event.preventDefault();
 
     // Validate email
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       setEmailError(true);
+      return;
+    }
+
+    // Validate name
+    const nameRegex = /^[A-Za-z\s]*$/;
+    if (!nameRegex.test(name)) {
+      setNameError(true);
       return;
     }
 
@@ -67,19 +76,24 @@ function LogingComponent() {
     // Clear password error if validation passes
     setPasswordError('');
 
-    const loginRequest = {
-      email: email,
+    const registerRequest = {
+      username: name,
       password: password,
+      contactNumber: 'null',
+      email: email,
+      address: 'null',
+      nic: 'null',
+      status: '1',
+      role: 'User',
     };
-    console.log(loginRequest);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user/login`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(loginRequest),
+        body: JSON.stringify(registerRequest),
       });
       const data = await response.json();
       if (response.ok) {
@@ -95,7 +109,7 @@ function LogingComponent() {
       }
     } catch (error) {
       console.log(error);
-      alert('error');
+      alert('Something went wrong');
     }
   };
 
@@ -107,8 +121,16 @@ function LogingComponent() {
     setEmailError(!emailRegex.test(value));
   };
 
+  // Validate name
+  const handleNameChange = (e) => {
+    const value = e.target.value;
+    setName(value);
+    const nameRegex = /^[A-Za-z\s]*$/;
+    setNameError(!nameRegex.test(value));
+  };
+
   return (
-    <div className="flex items-center justify-center flex-col w-full mb-12">
+    <div className="flex items-center justify-center flex-col w-full">
       <form className="flex items-start justify-center flex-col w-full max-w-md px-4 py-8">
         {/* Email Input Field */}
         <label htmlFor="outlined-basic" className="form-label">
@@ -118,9 +140,9 @@ function LogingComponent() {
           id="outlined-basic"
           label="Email"
           variant="outlined"
+          fullWidth
           value={email}
           onChange={handleEmailChange}
-          fullWidth
           sx={{
             marginBottom: '1rem',
             '& .MuiOutlinedInput-root': {
@@ -129,6 +151,27 @@ function LogingComponent() {
           }}
           error={emailError}
           helperText={emailError ? 'Please enter a valid email address' : ''}
+        />
+
+        {/* Name Input Field */}
+        <label htmlFor="outlined-basic-name" className="form-label">
+          Name*
+        </label>
+        <TextField
+          id="outlined-basic-name"
+          label="Name"
+          variant="outlined"
+          fullWidth
+          value={name}
+          onChange={handleNameChange}
+          sx={{
+            marginBottom: '1rem',
+            '& .MuiOutlinedInput-root': {
+              borderRadius: '8px',
+            },
+          }}
+          error={nameError}
+          helperText={nameError ? 'Name should only contain letters and spaces' : ''}
         />
 
         {/* Password Input Field */}
@@ -167,8 +210,8 @@ function LogingComponent() {
 
         {/* Submit Button */}
         <button
-          onClick={loging}
           type="button"
+          onClick={register}
           className="btn btn-primary"
           style={{
             marginTop: '1rem',
@@ -182,11 +225,11 @@ function LogingComponent() {
             width: '100%',
           }}
         >
-          Log in
+          Submit
         </button>
       </form>
     </div>
   );
 }
 
-export default LogingComponent;
+export default SignUpComponent;

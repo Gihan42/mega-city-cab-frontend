@@ -178,7 +178,7 @@ function Vehicle() {
     //get all vehicle
     const getAllVehicles = async () => {
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/vehicle/allVehicales/with/category`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/vehicle/allVehicales/with/category`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -228,7 +228,7 @@ function Vehicle() {
         }
 
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/vehicle/save`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/vehicle/save`, {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`,
@@ -279,7 +279,7 @@ function Vehicle() {
         }
         try {
 
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/vehicle/update`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/vehicle/update`, {
                 method: 'PUT',
                 headers: {
                     'Authorization': `Bearer ${localStorage.getItem('token')}`,
@@ -315,7 +315,7 @@ function Vehicle() {
     const deleteVehicle = async () => {
         const id = searchFilters.vehicleId;
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/vehicle?vehicleId=${id}`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/vehicle?vehicleId=${id}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',

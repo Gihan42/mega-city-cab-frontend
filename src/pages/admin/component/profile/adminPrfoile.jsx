@@ -184,7 +184,7 @@ function AdminPrfoile() {
     //get all users
     const getAllUsers = async () => {
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user/allAdmins`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user/allAdmins`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -228,7 +228,7 @@ function AdminPrfoile() {
             role: "Admin",
         }
         try {
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user/register`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user/register`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -276,7 +276,7 @@ function AdminPrfoile() {
 
         console.log(userRequest);
         try{
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user/update`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user/update`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -312,7 +312,7 @@ function AdminPrfoile() {
     const deleteUser = async () => {
         const id = searchFilters.adminId;
         try{
-            const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user?userId=${id}`, {
+            const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user?userId=${id}`, {
                 method: 'DELETE',
                 headers: {
                   'Content-Type': 'application/json',

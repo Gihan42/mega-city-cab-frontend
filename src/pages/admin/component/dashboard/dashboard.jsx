@@ -25,7 +25,7 @@ function Dashboard() {
   //get driver count
   const getDriverCount = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/driver/count`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/driver/count`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -45,7 +45,7 @@ function Dashboard() {
   //get vehicle count
   const getVehicleCount = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/vehicle/count`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/vehicle/count`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -64,7 +64,7 @@ function Dashboard() {
   //get customer count
   const getCustomerCount = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user/count`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user/count`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -84,7 +84,7 @@ function Dashboard() {
   //get all drivers
   const getAllDrivers = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/driver/allDrivers`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/driver/allDrivers`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -103,7 +103,7 @@ function Dashboard() {
 
   const loadDataInColumnChart = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/payment/getPaymentByThisWeekDay`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/payment/getPaymentByThisWeekDay`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
@@ -183,7 +183,7 @@ function Dashboard() {
 
   const loadDataInLineChart = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/payment/totalPaymentinThisMonth`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/payment/totalPaymentinThisMonth`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',

@@ -103,7 +103,7 @@ function PasswordChange({
     };
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/user/updateUserPassword`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/user/updateUserPassword`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',

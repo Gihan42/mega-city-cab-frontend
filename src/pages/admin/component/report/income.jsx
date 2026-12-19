@@ -171,7 +171,7 @@ function Income() {
 
   const getPaymentDetails = async () => {
     try {
-      const response = await fetch(`${process.env.REACT_APP_BACS_URL}/payment/allPayments`, {
+      const response = await fetch(`${import.meta.env.VITE_BACS_URL}/payment/allPayments`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
